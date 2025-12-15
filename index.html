@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APavan Engenharia & Consultoria | Estruturas de Concreto</title>
+
+  <meta name="description" content="Projetos estruturais e consultoria técnica em concreto armado conforme NBR 6118:2023." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+          colors: { gold: '#D4AF37' }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { background:#0b0b0b; }
+    .glass { backdrop-filter: blur(14px); background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); }
+  </style>
+</head>
+
+<body class="text-white min-h-screen flex items-center justify-center">
+
+<!-- Background -->
+<div class="fixed inset-0 -z-10">
+  <img src="https://images.unsplash.com/photo-1590650046871-92c887180603?auto=format&fit=crop&q=80&w=1800" class="w-full h-full object-cover">
+  <div class="absolute inset-0 bg-black/75"></div>
+</div>
+
+<main class="w-full max-w-md mx-4 p-8 rounded-2xl glass shadow-2xl">
+
+<!-- HEADER INSTITUCIONAL -->
+<header class="text-center mb-6">
+  <img src="assets/logo-apavan.png" class="mx-auto w-28 h-28 object-contain mb-4" alt="APavan Engenharia">
+
+  <h1 class="text-xl font-bold tracking-wide">APavan Engenharia & Consultoria</h1>
+
+  <p class="text-gold text-xs font-semibold tracking-widest uppercase mt-1">
+    Engenharia Estrutural em Concreto Armado
+  </p>
+
+  <p class="text-gray-300 text-[11px] mt-2">
+    Projetos estruturais e consultoria técnica conforme NBR 6118:2023
+  </p>
+
+  <p class="text-gray-400 text-[10px] mt-2">
+    Responsável técnico: Eng. Civ. Ademilton Pavan • CREA-SC 86959-8
+  </p>
+</header>
+
+<!-- ATUAÇÃO -->
+<section class="mb-6">
+  <h2 class="text-sm uppercase tracking-widest text-gold mb-3">Atuação Técnica</h2>
+  <ul class="space-y-2 text-sm text-gray-200">
+    <li>✔ Projetos estruturais em concreto armado</li>
+    <li>✔ Análise, verificação e compatibilização de projetos</li>
+    <li>✔ Dimensionamento conforme NBR 6118:2023</li>
+    <li>✔ Consultoria técnica e ATP – Análise Técnica de Projetos</li>
+    <li>✔ Laudos, pareceres e avaliações estruturais</li>
+  </ul>
+</section>
+
+<!-- FORMULÁRIO -->
+<section class="mb-6">
+  <h2 class="text-gold uppercase tracking-widest text-xs mb-3">
+    Solicitação de Proposta Técnica – Projeto Estrutural
+  </h2>
+
+  <form onsubmit="enviarOrcamento(event)" class="space-y-3 text-sm">
+
+    <select required class="w-full p-3 rounded bg-black/40 border border-white/20 text-white">
+      <option value="">Tipologia da edificação</option>
+      <option>Edificação residencial unifamiliar</option>
+      <option>Edificação residencial multifamiliar</option>
+      <option>Edificação comercial</option>
+      <option>Edificação industrial</option>
+      <option>Reforço ou adequação estrutural</option>
+    </select>
+
+    <input type="number" required placeholder="Área construída estimada (m²)"
+      class="w-full p-3 rounded bg-black/40 border border-white/20 text-white">
+
+    <select required class="w-full p-3 rounded bg-black/40 border border-white/20 text-white">
+      <option value="">Padrão construtivo da edificação</option>
+      <option>Padrão econômico</option>
+      <option>Padrão médio</option>
+      <option>Padrão superior</option>
+    </select>
+
+    <input type="text" required placeholder="Município / UF"
+      class="w-full p-3 rounded bg-black/40 border border-white/20 text-white">
+
+    <textarea rows="3"
+      placeholder="Informações técnicas adicionais (pavimentos, cargas especiais, prazos, etc.)"
+      class="w-full p-3 rounded bg-black/40 border border-white/20 text-white"></textarea>
+
+    <!-- ANEXO -->
+    <label class="block text-xs text-gray-300 mt-2">
+      Anexar projeto estrutural (PDF, DWG ou imagens)
+    </label>
+    <input type="file" class="w-full text-xs text-gray-400">
+
+    <!-- ATP -->
+    <label class="flex items-center gap-2 text-xs text-gray-200 mt-2">
+      <input type="checkbox" id="atp">
+      Solicitar ATP – Análise Técnica de Projeto Estrutural
+    </label>
+
+    <button type="submit"
+      class="w-full py-3 rounded-xl bg-gold text-black font-bold tracking-wide">
+      SOLICITAR ANÁLISE TÉCNICA PRELIMINAR
+    </button>
+  </form>
+</section>
+
+<script>
+function enviarOrcamento(e) {
+  e.preventDefault();
+  const f = e.target;
+  const atp = document.getElementById('atp').checked ? 'SIM' : 'NÃO';
+
+  const msg =
+`Solicitação de Proposta Técnica – Projeto Estrutural
+
+Tipologia: ${f[0].value}
+Área estimada: ${f[1].value} m²
+Padrão construtivo: ${f[2].value}
+Município/UF: ${f[3].value}
+Informações técnicas: ${f[4].value || 'Não informado'}
+
+Solicitação de ATP: ${atp}
+
+📎 Favor anexar o projeto arquitetônico/estrutural nesta conversa.
+
+APavan Engenharia & Consultoria`;
+
+  window.open(`https://wa.me/55489999862981?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+
+<footer class="text-center text-[10px] text-gray-400 uppercase tracking-widest mt-6">
+  © 2025 APavan Engenharia & Consultoria
+</footer>
+
+</main>
+</body>
+</html>
